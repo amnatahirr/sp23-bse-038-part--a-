@@ -68,4 +68,26 @@ public class Cart {
     public double getTotal() {
         return getDiscountedSubtotal() + getShippingCost();
     }
+
+
+    public double calculateDiscountedSubtotal(double subtotal, String code) {
+        if (code.equals("NONE")) {
+            return subtotal;
+        }
+        if (!code.equals("SAVE10") && !code.equals("SAVE20")) {
+            throw new IllegalArgumentException("Invalid code");
+        }
+        if (code.equals("SAVE10")) {
+            return subtotal * 0.90;
+        }
+        // SAVE20
+        if (subtotal >= 100) {
+            return subtotal * 0.80;
+        }
+        return subtotal;
+    }
+
+    public double calculateShippingCost(double discountedSubtotal) {
+        return discountedSubtotal >= 50 ? 0.0 : 5.0;
+    }
 }
