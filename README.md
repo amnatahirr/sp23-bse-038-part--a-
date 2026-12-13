@@ -20,3 +20,12 @@
 
 ## Test Results
 All 10 scenarios pass (7 positive + 3 negative).
+
+
+## Tag Commands
+- Run smoke tests: `mvn test -Dcucumber.filter.tags=@smoke`
+- Run regression tests: `mvn test -Dcucumber.filter.tags=@regression`
+- Exclude negative tests: `mvn test -Dcucumber.filter.tags="not @negative"`
+
+## Reports
+HTML report available at `reports/cucumber.html`

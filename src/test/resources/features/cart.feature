@@ -90,3 +90,20 @@ Feature: Shopping Cart
     And the customer adds 1 "Headphones" to the cart
     Then the subtotal should equal $100.00
     And the total should equal $100.00
+
+  Rule: Discount codes apply correctly based on subtotal
+
+    Example: SAVE10 applies to any subtotal
+      Given a subtotal of $60.00
+      When the customer applies discount code "SAVE10"
+      Then the discounted subtotal should be "54.00"
+
+    Example: SAVE20 only applies above $100
+      Given a subtotal of $99.00
+      When the customer applies discount code "SAVE20"
+      Then the discounted subtotal should be "99.00"
+
+    Example: Invalid codes are rejected
+      Given a subtotal of $40.00
+      When the customer applies discount code "INVALID"
+      Then the discounted subtotal should be "ERROR"
